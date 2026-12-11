@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Francesco Mazzola · Dashboard</title>
+<meta name="description" content="The entry point to all of Francesco Mazzola's tools and apps.">
+<style>
+:root{--ink:#10122B;--ink2:#2B2F55;--ink3:#3B3F66;--bg:#DCE4FF}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif}
+a{color:var(--ink);text-decoration:none}
+a:focus-visible,button:focus-visible{outline:3px solid #0A2F9C;outline-offset:3px}
+button{font:inherit;color:inherit}
+h2{margin:0 0 4px;font-size:40px;line-height:1.15;letter-spacing:-.02em;font-weight:700}
+.sub{margin:0 0 32px;color:var(--ink3)}
+.wrap{position:relative;max-width:1180px;margin:0 auto;padding:0 24px 96px}
+
+/* background glow */
+.blob{position:fixed;border-radius:50%;pointer-events:none;z-index:0;animation:drift 18s ease-in-out infinite}
+.b1{left:-8%;top:2%;width:720px;height:720px;background:radial-gradient(circle,#8E7CFF,transparent 65%)}
+.b2{right:-6%;top:-6%;width:760px;height:760px;background:radial-gradient(circle,#FF9FB8,transparent 65%);animation-duration:22s;animation-direction:reverse}
+.b3{left:30%;top:45%;width:800px;height:800px;background:radial-gradient(circle,#6FE0E8,transparent 65%);opacity:.7;animation-duration:20s}
+.b4{right:-10%;top:70%;width:760px;height:760px;background:radial-gradient(circle,#B9A4FF,transparent 65%);animation-duration:24s;animation-direction:reverse}
+@keyframes drift{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(120px,-70px) scale(1.25)}}
+main,header,footer,nav{position:relative;z-index:1}
+
+.glass{background:rgba(255,255,255,.58);-webkit-backdrop-filter:blur(28px) saturate(180%);backdrop-filter:blur(28px) saturate(180%);border:1px solid rgba(255,255,255,.85);box-shadow:0 30px 70px rgba(30,20,90,.16)}
+
+/* nav */
+.navwrap{position:sticky;top:12px;z-index:5;padding:12px 24px 0}
+nav{max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 16px;padding:6px 8px 6px 24px;border-radius:999px}
+nav b{font-size:18px}
+nav div{display:flex;flex-wrap:wrap;gap:4px;font-size:15px}
+nav a{display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;transition:background .25s}
+nav a:hover{background:rgba(255,255,255,.7)}
+
+/* hero */
+header.hero{text-align:center;padding:112px 24px 72px}
+.hero p{margin:0 0 8px;font-size:21px;color:var(--ink3)}
+h1{margin:0;min-height:1.1em;font-size:clamp(52px,11vw,144px);line-height:1.05;letter-spacing:-.04em;font-weight:800}
+.letter{display:inline-block;animation:dt .7s cubic-bezier(.16,1,.3,1) both}
+.letter.b{animation-name:dt2}
+@keyframes dt{from{opacity:0;transform:translateY(.55em);filter:blur(10px)}to{opacity:1;transform:none;filter:none}}
+@keyframes dt2{from{opacity:0;transform:translateY(.55em);filter:blur(10px)}to{opacity:1;transform:none;filter:none}}
+.cta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:40px}
+.pill{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:999px;font-weight:600;font-size:17px;border:0;cursor:pointer;transition:transform .3s cubic-bezier(.32,.72,0,1)}
+.pill:hover{transform:translateY(-3px)}
+.pill.dark{background:var(--ink);color:#fff}
+.pill.light{background:rgba(255,255,255,.85)}
+
+/* carousel */
+#tools{padding:24px 0 96px;text-align:center}
+.rail{position:relative;overflow-x:clip;max-width:1100px;height:520px;margin:0 auto;perspective:1400px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.card{position:absolute;left:50%;top:0;width:min(340px,78vw);margin-left:calc(min(340px,78vw) / -2);padding:14px 14px 22px;border-radius:32px;text-align:left;transition:transform .7s cubic-bezier(.32,.72,0,1),opacity .5s}
+.cover{position:relative;height:270px;border-radius:22px;overflow:hidden}
+.glyph{position:absolute;right:18px;bottom:-18px;font-size:170px;font-weight:800;line-height:1;color:rgba(255,255,255,.4)}
+.badge{position:absolute;left:14px;top:14px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.88);font-size:13px;font-weight:600}
+.card .body{padding:18px 8px 0}
+.card .name{font-size:28px;font-weight:700;letter-spacing:-.01em}
+.card .desc{margin-top:6px;line-height:1.45;color:var(--ink2)}
+.card .go{margin-top:14px;font-weight:600}
+.ctrl{display:flex;align-items:center;justify-content:center;gap:4px;margin-top:24px}
+.arrow{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.75);font-size:20px;cursor:pointer}
+.dot{width:44px;height:44px;border:0;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.dot span{display:block;height:8px;width:8px;border-radius:4px;background:var(--ink);opacity:.3;transition:width .4s cubic-bezier(.32,.72,0,1),opacity .3s}
+.dot[aria-current="true"] span{width:28px;opacity:1}
+
+/* in development */
+.boards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+.board{border-radius:28px;padding:24px;min-width:0}
+.flap{display:flex;gap:3px;perspective:600px}
+.flap span{flex:1 1 0;min-width:0;height:44px;display:flex;align-items:center;justify-content:center;border-radius:6px;background:linear-gradient(#1B1E45 49%,#0E1030 51%);color:#fff;font:700 20px ui-monospace,"SF Mono",Menlo,monospace}
+.flap span.f{animation:flip .22s ease-out both}
+.flap span.g{animation:flip2 .22s ease-out both}
+@keyframes flip{0%{transform:rotateX(-85deg);filter:brightness(.6)}100%{transform:none;filter:none}}
+@keyframes flip2{0%{transform:rotateX(-85deg);filter:brightness(.6)}100%{transform:none;filter:none}}
+.board h3{margin:20px 0 0;font-size:22px}
+.board p{margin:6px 0 0;color:var(--ink2);line-height:1.45}
+
+/* about */
+.about{border-radius:36px;padding:56px 48px}
+.about p.lead{margin:0;max-width:62ch;font-size:24px;line-height:1.6}
+.about p.more{margin:24px 0 0;max-width:62ch;line-height:1.6;color:var(--ink2)}
+.mk{background-repeat:no-repeat}
+.hl{background-image:linear-gradient(transparent 52%,#FFD84A 52% 94%,transparent 94%);background-size:0% 100%;border-radius:3px}
+.ul{background-image:linear-gradient(#FF5C8A,#FF5C8A);background-position:0 100%;background-size:0% 4px;padding-bottom:3px}
+.circle{position:relative;white-space:nowrap;margin:0 .3em}
+.circle::after{content:"";position:absolute;inset:-10px -16px;border:3px solid #3A6BFF;border-radius:50%;transform:rotate(-2deg);clip-path:inset(0 100% 0 0)}
+.in .hl{animation:wipe 1s cubic-bezier(.65,0,.35,1) .3s both}
+.in .ul{animation:wipeu 1s cubic-bezier(.65,0,.35,1) .9s both}
+.in .circle::after{animation:circ 1s cubic-bezier(.65,0,.35,1) 1.5s both}
+.in .hl.second{animation-delay:2.2s}
+@keyframes wipe{to{background-size:100% 100%}}
+@keyframes wipeu{to{background-size:100% 4px}}
+@keyframes circ{to{clip-path:inset(0 0 0 0)}}
+
+/* lightbox grid */
+.lbg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:200px;grid-auto-flow:dense;gap:16px}
+.tile{position:relative;border:0;padding:0;border-radius:24px;overflow:hidden;cursor:pointer;box-shadow:0 16px 40px rgba(30,20,90,.18);transition:transform .45s cubic-bezier(.32,.72,0,1),box-shadow .45s}
+.tile:hover{transform:scale(1.025);box-shadow:0 28px 60px rgba(30,20,90,.3)}
+.tile .glyph{right:14px;top:-6px;bottom:auto;font-size:120px}
+.tile .cap{position:absolute;left:0;right:0;bottom:0;padding:14px 18px;text-align:left;font-weight:700;background:rgba(255,255,255,.74);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.t2x2{grid-column:span 2;grid-row:span 2}.t1x2{grid-row:span 2}.t2x1{grid-column:span 2}
+dialog{border:0;padding:0;background:transparent;width:min(720px,calc(100vw - 32px));max-width:none;max-height:none;overflow:visible;touch-action:none}
+dialog::backdrop{background:rgba(16,18,43,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+dialog[open]{animation:pop .45s cubic-bezier(.16,1,.3,1) both}
+@keyframes pop{from{opacity:0;transform:scale(.88)}to{opacity:1;transform:none}}
+dialog .big{position:relative;height:min(420px,55vh);border-radius:32px;overflow:hidden}
+dialog .big .glyph{font-size:360px;right:30px;bottom:-40px}
+.dbar{background:rgba(255,255,255,.9);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;padding:14px 14px 14px 28px;border-radius:999px}
+.dbar strong{font-size:22px}
+.dbar div{display:flex;gap:8px}
+
+/* list */
+.list{border-radius:28px;overflow:hidden}
+.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 16px;min-height:64px;padding:10px 28px;border-bottom:1px solid rgba(16,18,43,.1);transition:background .25s}
+.row:last-child{border-bottom:0}
+.row:hover{background:rgba(255,255,255,.7)}
+.row b{font-size:18px;font-weight:600}
+.row span{color:var(--ink2);font-size:15px}
+footer{text-align:center;padding:8px 24px 56px;font-size:14px;color:var(--ink2)}
+
+@media (max-width:560px){
+ nav b{display:none}
+ nav{justify-content:center;padding:6px 8px}
+ nav a{padding:0 12px}
+}
+@media (max-width:760px){
+ h2{font-size:32px}
+ .lbg{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .t2x2,.t2x1{grid-column:span 2}.t1x2{grid-row:span 1}
+ .about{padding:32px 24px}.about p.lead{font-size:20px}
+}
+@media (prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important}
+ .hl{background-size:100% 100%}.ul{background-size:100% 4px}.circle::after{clip-path:none}
+ html{scroll-behavior:auto}
+}
+@media (prefers-reduced-transparency:reduce){.glass{background:#fff;backdrop-filter:none;-webkit-backdrop-filter:none}}
+</style>
+</head>
+<body>
+<div class="blob b1" aria-hidden="true"></div><div class="blob b2" aria-hidden="true"></div><div class="blob b3" aria-hidden="true"></div><div class="blob b4" aria-hidden="true"></div>
+
+<div class="navwrap"><nav class="glass" aria-label="Sections">
+<b>pod</b>
+<div><a href="#tools">Tools</a><a href="#building">Building</a><a href="#about">About</a><a href="#repos">Repositories</a></div>
+</nav></div>
+
+<header class="hero">
+<p>Everything I build, one click away.</p>
+<h1 id="dyn" aria-label="Francesco Mazzola Dashboard"><span aria-hidden="true">Francesco</span></h1>
+<div class="cta">
+<a class="pill dark" href="https://francescomazzola11.github.io/skillset/">Open Skillset</a>
+<a class="pill light glass" href="https://francescomazzola11.github.io/calendario/">Open Calendario</a>
+</div>
+</header>
+
+<main>
+<section id="tools" class="wrap" aria-label="Tools">
+<h2>Launch a tool</h2>
+<p class="sub">Drag the cards, or use the arrows.</p>
+<div class="rail" id="rail"></div>
+<div class="ctrl" id="ctrl"></div>
+</section>
+
+<section id="building" class="wrap" aria-labelledby="bh">
+<h2 id="bh">Still being built</h2>
+<p class="sub">Projects that aren’t finished yet.</p>
+<div class="boards" id="boards"></div>
+</section>
+
+<section id="about" class="wrap" aria-labelledby="ah">
+<div class="glass about reveal" id="aboutbox">
+<h2 id="ah" style="margin-bottom:24px">What pod is for</h2>
+<p class="lead">Pod is the <span class="mk hl">entry point to all my tools and apps</span>. The goal is simple: <span class="circle">one page</span> where I <span class="mk ul">launch everything I build</span>, see what is live, and keep track of what is <span class="mk hl second">still in development</span>.</p>
+<p class="more">Each tool lives in its own repository and opens on its own address. Pod only links them together, so adding a new tool means adding one card.</p>
+</div>
+</section>
+
+<section id="gallery" class="wrap" aria-labelledby="gh">
+<h2 id="gh">The repositories</h2>
+<p class="sub">Select a tile to enlarge it. Drag the enlarged view down to close it.</p>
+<div class="lbg" id="grid"></div>
+</section>
+
+<section id="repos" class="wrap" style="padding-bottom:72px" aria-labelledby="rh">
+<h2 id="rh" style="margin-bottom:24px">All repositories</h2>
+<div class="glass list" id="list"></div>
+</section>
+</main>
+<footer>Francesco Mazzola · pod</footer>
+
+<dialog id="lb" aria-label="Repository preview">
+<div class="big" id="lbcover"><span class="glyph" id="lbglyph" aria-hidden="true"></span></div>
+<div class="glass dbar"><strong id="lbname"></strong><div><a class="pill dark" id="lblink" href="#" target="_blank" rel="noopener noreferrer">Open on GitHub</a><button type="button" class="pill light" id="lbclose">Close</button></div></div>
+</dialog>
+
+<script>
+(function(){
+"use strict";
+var reduced = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+var $ = function(id){return document.getElementById(id)};
+var GH = "https://github.com/FrancescoMazzola11/";
+var covers = [
+ ["linear-gradient(140deg,#4C9BFF,#B47CFF)","#FF9A4D"],["linear-gradient(140deg,#FFB45E,#D4546A)","#FFF1DA"],
+ ["linear-gradient(140deg,#3CC46B,#4C9BFF)","#FFFFFF"],["linear-gradient(140deg,#FF7AA8,#8E7CFF)","#6FE0E8"],
+ ["linear-gradient(140deg,#19C3B8,#2E6BFF)","#FFE08A"],["linear-gradient(140deg,#FF9A4D,#FF5C8A)","#FFFFFF"],
+ ["linear-gradient(140deg,#7A8CFF,#31D0AA)","#FFFFFF"],["linear-gradient(140deg,#B47CFF,#FF8FB3)","#FFE9A8"]
+];
+function cover(k){return "radial-gradient(circle at 20% 15%,"+covers[k][1]+" 0,transparent 55%),"+covers[k][0]}
+function el(tag, cls, text){var e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e}
+
+/* ---------- hero: dynamic text ---------- */
+var words = ["Francesco","Mazzola","Dashboard"], wi = 0, flip = false, h1 = $("dyn");
+function showWord(text){
+  var s = el("span"); s.setAttribute("aria-hidden","true");
+  text.split("").forEach(function(ch,i){
+    var l = el("span","letter"+(flip?" b":""),ch===" "?" ":ch);
+    l.style.animationDelay = (i*45)+"ms"; s.appendChild(l);
+  });
+  h1.replaceChildren(s);
+}
+if(reduced){ h1.firstChild.textContent = "Francesco Mazzola Dashboard"; }
+else { showWord(words[0]); setInterval(function(){ wi=(wi+1)%words.length; flip=!flip; showWord(words[wi]); }, 2400); }
+
+/* ---------- tools carousel ---------- */
+var tools = [
+ {name:"Skillset", glyph:"S", badge:"30 skills and mods", desc:"The shelf of skills and mods I give my coding agents. Each one opens its GitHub source.", url:"https://francescomazzola11.github.io/skillset/", cta:"Launch Skillset", cover:"radial-gradient(circle at 20% 15%,#FFFFFF 0,transparent 45%),radial-gradient(circle at 85% 90%,#FF9A4D 0,transparent 55%),linear-gradient(140deg,#4C9BFF,#B47CFF)"},
+ {name:"Calendario", glyph:"C", badge:"Google Calendar", desc:"My weekly briefing, free slots and training targets in one dashboard.", url:"https://francescomazzola11.github.io/calendario/", cta:"Launch Calendario", cover:"radial-gradient(circle at 80% 15%,#FFF1DA 0,transparent 45%),radial-gradient(circle at 15% 90%,#6FE0E8 0,transparent 55%),linear-gradient(140deg,#FFB45E,#D4546A)"},
+ {name:"Pod", glyph:"P", badge:"This launcher", desc:"The entry point that links every tool in one place.", url:"#about", cta:"Read the goal", cover:"radial-gradient(circle at 25% 20%,#FFFFFF 0,transparent 45%),radial-gradient(circle at 85% 85%,#8E7CFF 0,transparent 55%),linear-gradient(140deg,#3CC46B,#4C9BFF)"}
+];
+var idx = 0, rail = $("rail"), ctrl = $("ctrl"), cards = [], dots = [], dragged = false, px = 0;
+tools.forEach(function(t,i){
+  var a = el("a","card glass"); a.href = t.url; a.setAttribute("aria-label", t.name+": "+t.cta);
+  if(t.url.charAt(0)!=="#"){ a.target="_blank"; a.rel="noopener noreferrer"; }
+  var c = el("div","cover"); c.style.background = t.cover;
+  c.appendChild(el("span","glyph",t.glyph)).setAttribute("aria-hidden","true");
+  c.appendChild(el("span","badge",t.badge));
+  var b = el("div","body"); b.appendChild(el("div","name",t.name)); b.appendChild(el("div","desc",t.desc)); b.appendChild(el("div","go",t.cta));
+  a.appendChild(c); a.appendChild(b);
+  a.addEventListener("click", function(e){
+    if(dragged){ e.preventDefault(); return; }
+    if(i !== idx){ e.preventDefault(); go(i); }
+  });
+  rail.appendChild(a); cards.push(a);
+});
+var prev = el("button","arrow","‹"); prev.type="button"; prev.setAttribute("aria-label","Previous tool"); prev.onclick=function(){go(idx-1)};
+var next = el("button","arrow","›"); next.type="button"; next.setAttribute("aria-label","Next tool"); next.onclick=function(){go(idx+1)};
+ctrl.appendChild(prev);
+tools.forEach(function(t,i){ var d = el("button","dot"); d.type="button"; d.setAttribute("aria-label","Show "+t.name); d.appendChild(el("span")); d.onclick=function(){go(i)}; ctrl.appendChild(d); dots.push(d); });
+ctrl.appendChild(next);
+function go(i){ idx = (i+tools.length)%tools.length; paint(); }
+function paint(){
+  cards.forEach(function(c,i){
+    var d = i-idx, a = Math.abs(d);
+    c.style.transform = "translateX("+(d*64)+"%) rotateY("+(-d*28)+"deg) scale("+(1-.1*a)+")";
+    c.style.opacity = a>1 ? 0 : (a ? .75 : 1);
+    c.style.zIndex = 10-a;
+    c.style.pointerEvents = a>1 ? "none" : "auto";
+    c.tabIndex = a>1 ? -1 : 0;
+  });
+  dots.forEach(function(d,i){ if(i===idx) d.setAttribute("aria-current","true"); else d.removeAttribute("aria-current"); });
+}
+rail.addEventListener("pointerdown", function(e){ px = e.clientX; dragged = false; });
+rail.addEventListener("pointerup", function(e){
+  var dx = e.clientX - px;
+  if(Math.abs(dx) > 50){ dragged = true; go(dx < 0 ? idx+1 : idx-1); setTimeout(function(){dragged=false},80); }
+});
+paint();
+
+/* ---------- in development: split flap ---------- */
+var CS = " ABCDEFGHIJKLMNOPQRSTUVWXYZ", LEN = 11, flapWords = ["DEVELOPMENT","ONGOING"];
+function pad(w){ return (w+"           ").slice(0,LEN); }
+var projects = [{name:"Personal website", note:"A page about me and my work. Link coming soon.", offset:0}];
+var boards = projects.map(function(p){
+  var art = el("article","glass board");
+  var f = el("div","flap"); f.setAttribute("role","img");
+  var tiles = []; for(var i=0;i<LEN;i++){ var s = el("span",null," "); s.setAttribute("aria-hidden","true"); f.appendChild(s); tiles.push(s); }
+  art.appendChild(f); art.appendChild(el("h3",null,p.name)); art.appendChild(el("p",null,p.note));
+  $("boards").appendChild(art);
+  return {p:p, f:f, tiles:tiles, cur:pad(" ").split(""), par:[]};
+});
+var phase = 0, n = 0;
+function target(b){ return pad(flapWords[(phase+b.p.offset)%2]); }
+function label(b){ b.f.setAttribute("aria-label", flapWords[(phase+b.p.offset)%2].toLowerCase()); }
+boards.forEach(function(b){ label(b); });
+if(reduced){
+  boards.forEach(function(b){ var t=target(b); b.tiles.forEach(function(s,i){ s.textContent = t[i]===" "?" ":t[i]; }); });
+} else {
+  setInterval(function(){
+    n++;
+    if(n%90===0){ phase++; boards.forEach(label); }
+    var since = n%90;
+    boards.forEach(function(b){
+      var t = target(b);
+      b.cur.forEach(function(ch,i){
+        if(ch!==t[i] && since>=i){
+          b.cur[i] = CS[(CS.indexOf(ch)+1)%CS.length];
+          var s = b.tiles[i]; s.textContent = b.cur[i]===" "?" ":b.cur[i];
+          s.className = (b.par[i] = !b.par[i]) ? "f" : "g";
+        }
+      });
+    });
+  }, 60);
+}
+
+/* ---------- repositories: grid, lightbox, list ---------- */
+var repos = [
+ {name:"skillset", vis:"Public", k:0, cls:"t2x2"}, {name:"calendario", vis:"Public", k:1, cls:""}, {name:"pod", vis:"Private", k:2, cls:""},
+ {name:"DROOM", vis:"Public", k:3, cls:"t1x2"}, {name:"secure-insight-room", vis:"Public", k:4, cls:""},
+ {name:"request-gateway-showcase", vis:"Public", k:5, cls:"t2x1"}, {name:"ALIT", vis:"Public", k:6, cls:""},
+ {name:"MazzolaFerrara", vis:"Public", k:7, cls:"", listOnly:true}
+];
+var lb = $("lb");
+repos.forEach(function(r){
+  if(!r.listOnly){
+    var t = el("button","tile "+r.cls); t.type="button"; t.setAttribute("aria-label","Enlarge "+r.name); t.style.background = cover(r.k);
+    t.appendChild(el("span","glyph",r.name.charAt(0).toUpperCase())).setAttribute("aria-hidden","true");
+    t.appendChild(el("span","cap",r.name));
+    t.onclick = function(){
+      $("lbcover").style.background = cover(r.k); $("lbglyph").textContent = r.name.charAt(0).toUpperCase();
+      $("lbname").textContent = r.name; $("lblink").href = GH+r.name;
+      lb.showModal();
+    };
+    $("grid").appendChild(t);
+  }
+  var a = el("a","row"); a.href = GH+r.name; a.target="_blank"; a.rel="noopener noreferrer";
+  a.appendChild(el("b",null,r.name)); a.appendChild(el("span",null,r.vis+" · Open on GitHub ↗"));
+  $("list").appendChild(a);
+});
+$("lbclose").onclick = function(){ lb.close(); };
+lb.addEventListener("click", function(e){ if(e.target === lb) lb.close(); });
+var py = 0;
+lb.addEventListener("pointerdown", function(e){ py = e.clientY; });
+lb.addEventListener("pointerup", function(e){ if(e.clientY - py > 80) lb.close(); });
+
+/* ---------- marker text: draw when scrolled into view ---------- */
+var box = $("aboutbox");
+if("IntersectionObserver" in window && !reduced){
+  new IntersectionObserver(function(es, ob){ es.forEach(function(e){ if(e.isIntersecting){ box.classList.add("in"); ob.disconnect(); } }); }, {threshold:.4}).observe(box);
+}
+})();
+</script>
+</body>
+</html>
